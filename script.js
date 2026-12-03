@@ -5,6 +5,15 @@
 
 "use strict";
 
+/* ==========================================
+   SHARED WEBSITE PATH RESOLUTION
+   ========================================== */
+
+const COSMERE_SITE_ROOT = new URL("./", document.currentScript.src);
+
+function resolveCosmereAsset(path) {
+    return new URL(path, COSMERE_SITE_ROOT).href;
+}
 
 /* ==========================================
    COSMERE WORLDHOPPER — LANGUAGE SYSTEM
@@ -70,7 +79,89 @@ function localizeCosmereBookFacts(book, position = null, total = null) {
     }
     return facts;
 }
+/* ==========================================
+   COSMERE WORLDHOPPER — PAGE METADATA
+   ========================================== */
 
+const COSMERE_PAGE_METADATA = {
+
+    introduction: {
+        title: "static.discover_the_cosmere",
+        description: "static.the_cosmere_is_an_interconnected_fantasy_universe_created_by_aut"
+    },
+
+    cosmereMenu: {
+        title: "static.explore_the_books",
+        description: "static.explore_brandon_sanderson_s_interconnected_fantasy_universe_feat"
+    },
+
+    mistbornPage: {
+        title: "static.mistborn",
+        description: "static.explore_the_world_of_scadrial_through_the_original_mistborn_tril"
+    },
+
+    stormlightPage: {
+        title: "static.the_stormlight_archive",
+        description: "static.journey_to_roshar_a_world_of_powerful_storms_ancient_mysteries_a"
+    },
+
+    standalonePage: {
+        title: "static.standalone_works_and_other_worlds",
+        description: "static.discover_more_of_brandon_sanderson_s_cosmere_beyond_mistborn_and"
+    },
+
+    secretProjectsPage: {
+        title: "static.cosmere_secret_projects",
+        description: "static.discover_brandon_sanderson_s_cosmere_secret_projects_featuring_e"
+    },
+
+    cosmereGuidePage: {
+        title: "static.complete_cosmere_reading_order",
+        description: "static.explore_25_selected_cosmere_works_in_your_preferred_reading_orde"
+    },
+
+    creditsPage: {
+        title: "static.credits_and_acknowledgments",
+        description: "static.cosmere_worldhopper_is_an_independent_fan_project_inspired_by_th"
+    }
+
+};
+
+
+// Update the browser title and meta description.
+function updateCosmerePageMetadata() {
+
+    const pageId = document.body.dataset.page;
+
+    const pageMetadata = COSMERE_PAGE_METADATA[pageId];
+
+    const description = document.querySelector(
+        'meta[name="description"]'
+    );
+
+    if (pageMetadata) {
+
+        document.title =
+            `${translateCosmereText(pageMetadata.title)} | Cosmere Worldhopper`;
+
+        if (description) {
+            description.content =
+                translateCosmereText(pageMetadata.description);
+        }
+
+    } else {
+
+        // Preserve the original homepage metadata.
+        document.title = translateCosmereText("attrs.siteTitle");
+
+        if (description) {
+            description.content =
+                translateCosmereText("attrs.siteDescription");
+        }
+
+    }
+
+}
 // Apply the selected language to the website.
 
 function applyCosmereLanguage() {
@@ -78,10 +169,8 @@ function applyCosmereLanguage() {
     document.documentElement.lang = isArabic ? "ar" : "en";
     document.documentElement.dir = isArabic ? "rtl" : "ltr";
 
-    // Preserve the website name and all book titles in English.
-    document.title = translateCosmereText("attrs.siteTitle");
-    const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = translateCosmereText("attrs.siteDescription");
+    // Update the current page's localized title and description.
+    updateCosmerePageMetadata();
 
     document.querySelectorAll("[data-i18n]").forEach(element => {
         element.textContent = translateCosmereText(element.dataset.i18n);
@@ -119,17 +208,6 @@ function setCosmereLanguage(language) {
     applyCosmereLanguage();
 }
 
-const MAIN_PAGES = [
-    "mainMenu",
-    "introduction",
-    "cosmereExplorer",
-    "creditsPage"
-];
-
-const COSMERE_PAGES = [
-    "cosmereMenu", "mistbornPage", "stormlightPage",
-    "standalonePage", "secretProjectsPage", "cosmereGuidePage"
-];
 
 // Keep this key unchanged so existing readers retain their progress.
 const COSMERE_PROGRESS_KEY = "fantasyworldguide_cosmere_progress";
@@ -216,60 +294,6 @@ function getSectionBooks(section) {
 
 function getPageBooks(pageId) {
     return (COSMERE_SECTIONS[pageId] || []).flatMap(getSectionBooks);
-}
-
-/* -------------------- NAVIGATION -------------------- */
-
-function showOnly(pageIds, selectedId) {
-    if (!pageIds.includes(selectedId)) return;
-
-    for (const id of pageIds) {
-        const screen = document.getElementById(id);
-        if (screen) screen.hidden = id !== selectedId;
-    }
-
-    window.scrollTo(0, 0);
-    updateBackToTopVisibility();
-
-    // Let keyboard and assistive-technology users know the view changed.
-    const heading = document.getElementById(selectedId)?.querySelector("h1");
-    if (heading) {
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-    }
-}
-
-function showPage(pageId) {
-    showOnly(MAIN_PAGES, pageId);
-}
-
-function goBack() {
-    showPage("mainMenu");
-}
-
-function showCosmerePage(pageId) {
-    showOnly(COSMERE_PAGES, pageId);
-
-    for (const section of COSMERE_SECTIONS[pageId] || []) {
-        renderCosmereGallery(section.galleryId, getSectionBooks(section));
-    }
-
-    refreshAllProgress();
-}
-
-function openCosmere() {
-    showPage("cosmereExplorer");
-    showCosmerePage("cosmereMenu");
-}
-
-function backToCosmereMenu() {
-    showCosmerePage("cosmereMenu");
-}
-
-function openCosmereGuide() {
-    showPage("cosmereExplorer");
-    showCosmerePage("cosmereGuidePage");
-    renderCosmereReadingOrder("suggested");
 }
 
 /* -------------------- PERSISTENT PROGRESS -------------------- */
@@ -553,7 +577,8 @@ function createBookCover(book, compact = false) {
 
     if (book.cover) {
         const image = document.createElement("img");
-        image.src = book.cover;
+        image.src = resolveCosmereAsset(book.cover);
+        image.dataset.bookId = book.id;
         image.alt = translateCosmereText("details.coverAlt", { title: book.title });
         image.loading = "lazy";
         image.decoding = "async";
@@ -838,7 +863,7 @@ function refreshLocalizedCosmereContent() {
             button.getAttribute("aria-expanded") === "true");
     });
     document.querySelectorAll(".cosmereReadingCover img, .cosmereGalleryCover img").forEach(image => {
-        const book = COSMERE_BOOKS.find(entry => entry.cover === image.getAttribute("src"));
+        const book = findCosmereBook(image.dataset.bookId);
         if (book) image.alt = translateCosmereText("details.coverAlt", { title: book.title });
     });
     document.querySelectorAll(".cosmereReadingCoverPlaceholder, .cosmereGalleryCoverPlaceholder").forEach(element => {
@@ -901,6 +926,49 @@ backToTopButton.addEventListener("click", () => {
 });
 window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
 
-// Establish the saved language only after all dynamic controls are initialized.
-// This also populates every progress meter in the visitor's language.
-applyCosmereLanguage();
+/* ==========================================
+   INDEPENDENT PAGE INITIALIZATION
+   ========================================== */
+
+function initializeCosmerePage() {
+    const pageId = document.body.dataset.page;
+
+    // Redirect legacy URLs to their independent pages.
+    if (pageId === "mainMenu") {
+        const legacyRoutes = {
+            "#explore": "explore/",
+            "#mistborn": "explore/mistborn/",
+            "#stormlight-archive": "explore/stormlight-archive/",
+            "#standalones": "explore/standalones/",
+            "#secret-projects": "explore/secret-projects/",
+            "#reading-order": "reading-order/"
+        };
+
+        const hash = window.location.hash;
+
+        if (Object.hasOwn(legacyRoutes, hash)) {
+            window.location.replace(
+                new URL(legacyRoutes[hash], COSMERE_SITE_ROOT).href
+            );
+            return;
+        }
+    }
+
+    // Initialize the galleries belonging to the current page.
+    for (const section of COSMERE_SECTIONS[pageId] || []) {
+        renderCosmereGallery(
+            section.galleryId,
+            getSectionBooks(section)
+        );
+    }
+
+    // Initialize the Reading Order page.
+    if (pageId === "cosmereGuidePage") {
+        renderCosmereReadingOrder("suggested");
+    }
+
+    // Apply the saved language and reading progress.
+    applyCosmereLanguage();
+}
+
+initializeCosmerePage();

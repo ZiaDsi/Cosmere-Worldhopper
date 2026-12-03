@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDW44LXS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Explore The Stormlight Archive novels and novellas, and track your reading journey through Roshar.">
+
+    <title>The Stormlight Archive | Cosmere Worldhopper</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="icon" type="image/jpeg" href="../../images/favicon.jpg">
+</head>
+
+<body data-page="stormlightPage">
+
+    <a class="skipLink" href="#siteMain" data-i18n="static.skip_to_main_content">
+        Skip to main content
+    </a>
+
+    <!-- SHARED NAVIGATION -->
+
+    <header class="siteHeader">
+        <div class="siteHeaderInner">
+
+            <a class="siteBrand siteLink" href="../../" dir="ltr" lang="en"
+                aria-label="Cosmere Worldhopper - Return to Home" data-i18n-aria-label="attrs.brandHome">
+
+                <span class="siteBrandGold">Cosmere</span>
+                <span class="siteBrandLight">Worldhopper</span>
+
+            </a>
+
+            <nav class="siteNav" aria-label="Primary navigation" data-i18n-aria-label="attrs.primaryNav">
+
+                <a class="siteNavButton siteLink" href="../../discover/" data-i18n="nav.discover">
+                    Discover
+                </a>
+
+                <a class="siteNavButton siteLink" href="../" aria-current="location" data-i18n="nav.explore">
+                    Explore
+                </a>
+
+                <a class="siteNavButton siteLink" href="../../reading-order/" data-i18n="nav.readingOrder">
+                    Reading Order
+                </a>
+
+            </nav>
+
+            <!-- LANGUAGE SWITCHER -->
+
+            <div class="languageSwitcher" dir="ltr" role="group" aria-label="Website language"
+                data-i18n-aria-label="attrs.languageGroup">
+
+                <button type="button" class="languageCircle" data-language="en" lang="en" aria-label="Switch to English"
+                    data-i18n-aria-label="attrs.englishLanguage" onclick="setCosmereLanguage('en')">
+                    EN
+                </button>
+
+                <button type="button" class="languageCircle" data-language="ar" lang="ar"
+                    aria-label="التبديل إلى العربية" data-i18n-aria-label="attrs.arabicLanguage"
+                    onclick="setCosmereLanguage('ar')">
+                    ع
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- THE STORMLIGHT ARCHIVE PAGE -->
+
+    <main id="siteMain" tabindex="-1">
+
+        <div id="cosmereExplorer">
+
+            <div id="stormlightPage">
+
+                <!-- BACK NAVIGATION -->
+
+                <div class="cosmereBackRow">
+                    <a class="siteLink" href="../" data-i18n="static.back_back_to_the_cosmere">
+                        &larr; Back to The Cosmere
+                    </a>
+                </div>
+
+                <h1 data-i18n="static.the_stormlight_archive">
+                    The Stormlight Archive
+                </h1>
+
+                <!-- OVERALL STORMLIGHT PROGRESS -->
+
+                <section class="cosmereProgressCard" aria-labelledby="stormlightProgressHeading">
+
+                    <div class="cosmereProgressTop">
+
+                        <h2 id="stormlightProgressHeading" data-i18n="static.your_stormlight_progress">
+                            Your Stormlight Progress
+                        </h2>
+
+                        <span id="stormlightProgressPercentage">0%</span>
+
+                    </div>
+
+                    <progress id="stormlightProgressBar" class="cosmereProgressBar" value="0" max="7"
+                        aria-label="Completed Stormlight Archive works" data-i18n-aria-label="attrs.stormlightProgress">
+                    </progress>
+
+                    <p id="stormlightProgressText" aria-live="polite">
+                        0 of 7 works completed
+                    </p>
+
+                </section>
+
+                <p data-i18n="static.journey_to_roshar_a_world_of_powerful_storms_ancient_mysteries_a">
+                    Journey to Roshar, a world of powerful storms,
+                    ancient mysteries, and extraordinary magic.
+                    Explore the novels and novellas of The Stormlight Archive.
+                </p>
+
+                <!-- STORMLIGHT MAIN NOVELS -->
+
+                <section aria-labelledby="stormlightNovelsHeading">
+
+                    <h2 id="stormlightNovelsHeading" data-i18n="static.the_stormlight_archive_main_novels">
+                        The Stormlight Archive — Main Novels
+                    </h2>
+
+                    <div class="cosmereSubProgress">
+
+                        <progress id="stormlightNovelsProgressBar" class="cosmereProgressBar" value="0" max="5"
+                            aria-label="Stormlight main novels reading progress"
+                            data-i18n-aria-label="attrs.stormlightNovelsProgress">
+                        </progress>
+
+                        <p id="stormlightNovelsProgressText" aria-live="polite">
+                            0 of 5 works completed
+                        </p>
+
+                    </div>
+
+                    <div id="stormlightNovelsGallery" class="cosmereGalleryGrid">
+                    </div>
+
+                </section>
+
+                <!-- STORMLIGHT NOVELLAS -->
+
+                <section aria-labelledby="stormlightNovellasHeading">
+
+                    <h2 id="stormlightNovellasHeading" data-i18n="static.the_stormlight_archive_novellas">
+                        The Stormlight Archive — Novellas
+                    </h2>
+
+                    <div class="cosmereSubProgress">
+
+                        <progress id="stormlightNovellasProgressBar" class="cosmereProgressBar" value="0" max="2"
+                            aria-label="Stormlight novellas reading progress"
+                            data-i18n-aria-label="attrs.stormlightNovellasProgress">
+                        </progress>
+
+                        <p id="stormlightNovellasProgressText" aria-live="polite">
+                            0 of 2 works completed
+                        </p>
+
+                    </div>
+
+                    <div id="stormlightNovellasGallery" class="cosmereGalleryGrid">
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- SHARED JAVASCRIPT -->
+
+    <script src="../../books.js"></script>
+    <script src="../../translations.js"></script>
+    <script src="../../script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TDW44LXS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Explore Mistborn Era 1, Era 2, and related works. Track your reading progress through Scadrial.">
+
+    <title>Mistborn | Cosmere Worldhopper</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="icon" type="image/jpeg" href="../../images/favicon.jpg">
+</head>
+
+<body data-page="mistbornPage">
+
+    <a class="skipLink" href="#siteMain" data-i18n="static.skip_to_main_content">
+        Skip to main content
+    </a>
+
+    <!-- SHARED NAVIGATION -->
+
+    <header class="siteHeader">
+        <div class="siteHeaderInner">
+
+            <a class="siteBrand siteLink" href="../../" dir="ltr" lang="en"
+                aria-label="Cosmere Worldhopper - Return to Home" data-i18n-aria-label="attrs.brandHome">
+
+                <span class="siteBrandGold">Cosmere</span>
+                <span class="siteBrandLight">Worldhopper</span>
+
+            </a>
+
+            <nav class="siteNav" aria-label="Primary navigation" data-i18n-aria-label="attrs.primaryNav">
+
+                <a class="siteNavButton siteLink" href="../../discover/" data-i18n="nav.discover">
+                    Discover
+                </a>
+
+                <a class="siteNavButton siteLink" href="../" aria-current="location" data-i18n="nav.explore">
+                    Explore
+                </a>
+
+                <a class="siteNavButton siteLink" href="../../reading-order/" data-i18n="nav.readingOrder">
+                    Reading Order
+                </a>
+
+            </nav>
+
+            <!-- LANGUAGE SWITCHER -->
+
+            <div class="languageSwitcher" dir="ltr" role="group" aria-label="Website language"
+                data-i18n-aria-label="attrs.languageGroup">
+
+                <button type="button" class="languageCircle" data-language="en" lang="en" aria-label="Switch to English"
+                    data-i18n-aria-label="attrs.englishLanguage" onclick="setCosmereLanguage('en')">
+                    EN
+                </button>
+
+                <button type="button" class="languageCircle" data-language="ar" lang="ar"
+                    aria-label="التبديل إلى العربية" data-i18n-aria-label="attrs.arabicLanguage"
+                    onclick="setCosmereLanguage('ar')">
+                    ع
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MISTBORN PAGE -->
+
+    <main id="siteMain" tabindex="-1">
+
+        <div id="cosmereExplorer">
+
+            <div id="mistbornPage">
+
+                <!-- BACK NAVIGATION -->
+
+                <div class="cosmereBackRow">
+                    <a class="siteLink" href="../" data-i18n="static.back_back_to_the_cosmere">
+                        &larr; Back to The Cosmere
+                    </a>
+                </div>
+
+                <h1 data-i18n="static.mistborn">Mistborn</h1>
+
+                <!-- OVERALL MISTBORN PROGRESS -->
+
+                <section class="cosmereProgressCard" aria-labelledby="mistbornProgressHeading">
+
+                    <div class="cosmereProgressTop">
+
+                        <h2 id="mistbornProgressHeading" data-i18n="static.your_mistborn_progress">
+                            Your Mistborn Progress
+                        </h2>
+
+                        <span id="mistbornProgressPercentage">0%</span>
+
+                    </div>
+
+                    <progress id="mistbornProgressBar" class="cosmereProgressBar" value="0" max="8"
+                        aria-label="Completed Mistborn works" data-i18n-aria-label="attrs.mistbornProgress">
+                    </progress>
+
+                    <p id="mistbornProgressText" aria-live="polite">
+                        0 of 8 works completed
+                    </p>
+
+                </section>
+
+                <p data-i18n="static.explore_the_world_of_scadrial_through_the_original_mistborn_tril">
+                    Explore the world of Scadrial through the original Mistborn trilogy,
+                    Era 2, and their related stories.
+                </p>
+
+                <!-- MISTBORN ERA 1 -->
+
+                <section aria-labelledby="mistbornEra1Heading">
+
+                    <h2 id="mistbornEra1Heading" data-i18n="static.mistborn_era_1_the_original_trilogy">
+                        Mistborn Era 1 — The Original Trilogy
+                    </h2>
+
+                    <div class="cosmereSubProgress">
+
+                        <progress id="mistbornEra1ProgressBar" class="cosmereProgressBar" value="0" max="3"
+                            aria-label="Mistborn Era 1 reading progress"
+                            data-i18n-aria-label="attrs.mistbornEra1Progress">
+                        </progress>
+
+                        <p id="mistbornEra1ProgressText" aria-live="polite">
+                            0 of 3 works completed
+                        </p>
+
+                    </div>
+
+                    <div id="mistbornEra1Gallery" class="cosmereGalleryGrid">
+                    </div>
+
+                </section>
+
+                <!-- MISTBORN ERA 2 -->
+
+                <section aria-labelledby="mistbornEra2Heading">
+
+                    <h2 id="mistbornEra2Heading" data-i18n="static.mistborn_era_2_wax_and_wayne">
+                        Mistborn Era 2 — Wax &amp; Wayne
+                    </h2>
+
+                    <div class="cosmereSubProgress">
+
+                        <progress id="mistbornEra2ProgressBar" class="cosmereProgressBar" value="0" max="4"
+                            aria-label="Mistborn Era 2 reading progress"
+                            data-i18n-aria-label="attrs.mistbornEra2Progress">
+                        </progress>
+
+                        <p id="mistbornEra2ProgressText" aria-live="polite">
+                            0 of 4 works completed
+                        </p>
+
+                    </div>
+
+                    <p data-i18n="static.discover_the_four_novels_of_mistborn_era_2_set_in_a_later_period">
+                        Discover the four novels of Mistborn Era 2,
+                        set in a later period of Scadrial's history.
+                    </p>
+
+                    <div id="mistbornEra2Gallery" class="cosmereGalleryGrid">
+                    </div>
+
+                </section>
+
+                <!-- MISTBORN RELATED WORKS -->
+
+                <section aria-labelledby="mistbornRelatedHeading">
+
+                    <h2 id="mistbornRelatedHeading" data-i18n="static.mistborn_related_works">
+                        Mistborn — Related Works
+                    </h2>
+
+                    <div class="cosmereSubProgress">
+
+                        <progress id="mistbornRelatedProgressBar" class="cosmereProgressBar" value="0" max="1"
+                            aria-label="Mistborn related works reading progress"
+                            data-i18n-aria-label="attrs.mistbornRelatedProgress">
+                        </progress>
+
+                        <p id="mistbornRelatedProgressText" aria-live="polite">
+                            0 of 1 works completed
+                        </p>
+
+                    </div>
+
+                    <p data-i18n="static.explore_additional_stories_connected_to_the_mistborn_series_chec">
+                        Explore additional stories connected to the Mistborn series.
+                        Check the Complete Reading Order before reading
+                        to avoid unwanted spoilers.
+                    </p>
+
+                    <div id="mistbornRelatedGallery" class="cosmereGalleryGrid">
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- SHARED JAVASCRIPT -->
+
+    <script src="../../books.js"></script>
+    <script src="../../translations.js"></script>
+    <script src="../../script.js"></script>
+
+</body>
+
+</html>

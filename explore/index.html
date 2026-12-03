@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore the books and series of Brandon Sanderson's Cosmere.">
+
+    <title>Explore the Cosmere | Cosmere Worldhopper</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/jpeg" href="../images/favicon.jpg">
+</head>
+
+<body data-page="cosmereMenu">
+
+    <a class="skipLink" href="#siteMain" data-i18n="static.skip_to_main_content">
+        Skip to main content
+    </a>
+
+    <!-- SHARED NAVIGATION -->
+
+    <header class="siteHeader">
+        <div class="siteHeaderInner">
+
+            <a class="siteBrand siteLink" href="../" dir="ltr" lang="en"
+                aria-label="Cosmere Worldhopper - Return to Home" data-i18n-aria-label="attrs.brandHome">
+
+                <span class="siteBrandGold">Cosmere</span>
+                <span class="siteBrandLight">Worldhopper</span>
+
+            </a>
+
+            <nav class="siteNav" aria-label="Primary navigation" data-i18n-aria-label="attrs.primaryNav">
+
+                <a class="siteNavButton siteLink" href="../discover/" data-i18n="nav.discover">
+                    Discover
+                </a>
+
+                <a class="siteNavButton siteLink" href="./" aria-current="page" data-i18n="nav.explore">
+                    Explore
+                </a>
+
+                <a class="siteNavButton siteLink" href="../reading-order/" data-i18n="nav.readingOrder">
+                    Reading Order
+                </a>
+
+            </nav>
+
+            <!-- LANGUAGE SWITCHER -->
+
+            <div class="languageSwitcher" dir="ltr" role="group" aria-label="Website language"
+                data-i18n-aria-label="attrs.languageGroup">
+
+                <button type="button" class="languageCircle" data-language="en" lang="en" aria-label="Switch to English"
+                    data-i18n-aria-label="attrs.englishLanguage" onclick="setCosmereLanguage('en')">
+                    EN
+                </button>
+
+                <button type="button" class="languageCircle" data-language="ar" lang="ar"
+                    aria-label="التبديل إلى العربية" data-i18n-aria-label="attrs.arabicLanguage"
+                    onclick="setCosmereLanguage('ar')">
+                    ع
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- COSMERE EXPLORER -->
+
+    <main id="siteMain" tabindex="-1">
+
+        <div id="cosmereExplorer">
+
+            <div id="cosmereMenu">
+
+                <div class="cosmereBackRow">
+                    <a class="siteLink" href="../" data-i18n="static.back_back_to_home">
+                        &larr; Back to Home
+                    </a>
+                </div>
+
+                <h1 data-i18n="static.the_cosmere">
+                    The Cosmere
+                </h1>
+
+                <p data-i18n="static.explore_brandon_sanderson_s_interconnected_fantasy_universe_feat">
+                    Explore Brandon Sanderson's interconnected fantasy universe,
+                    featuring extraordinary worlds, unique magic systems,
+                    and unforgettable stories.
+                </p>
+
+                <div class="cosmereButtons">
+
+                    <a class="siteLink" href="mistborn/" data-i18n="static.mistborn">
+                        Mistborn
+                    </a>
+
+                    <a class="siteLink" href="stormlight-archive/" data-i18n="static.the_stormlight_archive">
+                        The Stormlight Archive
+                    </a>
+
+                    <a class="siteLink" href="standalones/" data-i18n="static.standalone_works_and_other_worlds">
+                        Standalone Works &amp; Other Worlds
+                    </a>
+
+                    <a class="siteLink" href="secret-projects/" data-i18n="static.cosmere_secret_projects">
+                        Cosmere Secret Projects
+                    </a>
+
+                    <a class="siteLink" href="../reading-order/" data-i18n="static.complete_reading_order">
+                        Complete Reading Order
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- SHARED JAVASCRIPT -->
+
+    <script src="../books.js"></script>
+    <script src="../translations.js"></script>
+    <script src="../script.js"></script>
+
+</body>
+
+</html>

@@ -254,7 +254,7 @@ button:focus-visible {
     gap: 12px;
 }
 
-.heroButtons button {
+.heroButtons :is(button, a.siteLink) {
     width: auto;
     min-width: 215px;
     max-width: none;
@@ -422,7 +422,7 @@ button:focus-visible {
     margin: 40px auto;
 }
 
-.cosmereButtons button {
+.cosmereButtons :is(button, a.siteLink) {
     flex: 0 0 calc((100% - 40px) / 3);
     width: 100%;
     max-width: none;
@@ -435,7 +435,7 @@ button:focus-visible {
 }
 
 @media (hover: hover) {
-    .cosmereButtons button:hover {
+    .cosmereButtons :is(button, a.siteLink):hover {
         transform: translateY(-6px);
         background: #28342D;
         color: #F1E5CB;
@@ -455,7 +455,7 @@ button:focus-visible {
         margin: 30px auto;
     }
 
-    .cosmereButtons button,
+    .cosmereButtons :is(button, a.siteLink),
     #cosmereMenu>button {
         flex: none;
         width: 100%;
@@ -544,7 +544,7 @@ button:focus-visible {
         gap: 12px;
     }
 
-    .heroButtons button {
+    .heroButtons :is(button, a.siteLink) {
         width: 100%;
         max-width: 320px;
         min-width: 0;
@@ -1555,7 +1555,7 @@ h1:focus,
 
     /* Golden glow for all buttons */
     button:hover,
-    .cosmereButtons button:hover {
+    .cosmereButtons :is(button, a.siteLink):hover {
         border-color: #E5BE70;
 
         box-shadow:
@@ -1567,7 +1567,7 @@ h1:focus,
 
     /* Dark green background on hover */
     button:not([aria-pressed="true"]):hover,
-    .cosmereButtons button:hover {
+    .cosmereButtons :is(button, a.siteLink):hover {
         background: #263329;
     }
 
@@ -1730,7 +1730,7 @@ button:focus-visible {
 
 /* Override global button dimensions */
 
-.siteHeader button {
+.siteHeader :is(button, :where(a.siteLink)) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1805,7 +1805,7 @@ button:focus-visible {
 
 @media (hover: hover) and (pointer: fine) {
 
-    .siteHeader button:hover {
+    .siteHeader :is(button, :where(a.siteLink)):hover {
         background: #1B201D;
 
         border-color: #B9975B;
@@ -1822,7 +1822,7 @@ button:focus-visible {
 
 /* Keyboard accessibility */
 
-.siteHeader button:focus-visible {
+.siteHeader :is(button, :where(a.siteLink)):focus-visible {
     outline: 2px solid #D9B36A;
     outline-offset: 2px;
 }
@@ -1922,7 +1922,7 @@ button:focus-visible {
 
 /* Remove the browser's default blue tap highlight
    and prevent accidental text selection. */
-.siteHeader button {
+.siteHeader :is(button, :where(a.siteLink)) {
     -webkit-tap-highlight-color: transparent;
     -webkit-user-select: none;
     user-select: none;
@@ -1931,7 +1931,7 @@ button:focus-visible {
 /* Golden pressed effect on touchscreen devices */
 @media (hover: none) and (pointer: coarse) {
 
-    .siteHeader button:active {
+    .siteHeader :is(button, :where(a.siteLink)):active {
         background: #1B201D;
         border-color: #E5BE70;
         color: #D9B36A;
@@ -1962,7 +1962,7 @@ button:focus-visible {
 }
 
 /* Compact back button */
-.cosmereBackRow button {
+.cosmereBackRow :is(button, a.siteLink) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1993,7 +1993,7 @@ button:focus-visible {
         margin-bottom: 24px;
     }
 
-    .cosmereBackRow button {
+    .cosmereBackRow :is(button, a.siteLink) {
         padding: 9px 13px;
         font-size: 12px;
     }
@@ -2852,7 +2852,7 @@ html[dir="rtl"] .cosmereReadingItem,
 html[dir="rtl"] .cosmereDetailsPanel,
 html[dir="rtl"] .cosmereGalleryDetailsHost,
 html[dir="rtl"] .cosmereProgressCard,
-html[dir="rtl"] .cosmereProgressCard > p,
+html[dir="rtl"] .cosmereProgressCard>p,
 html[dir="rtl"] .homeJourney,
 html[dir="rtl"] .creditsSection {
     text-align: right;
@@ -2938,4 +2938,183 @@ html[dir="rtl"] .cosmereHeroTitle {
         height: 36px;
         min-height: 36px;
     }
+}
+
+/* ==========================================
+   MULTI-PAGE NAVIGATION LINKS
+   ========================================== */
+
+.siteLink {
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.siteLink:focus-visible {
+    outline: 2px solid #D9B36A;
+    outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cosmereBackRow .siteLink:hover {
+        background: #263329;
+        border-color: #E5BE70;
+        box-shadow: 0 0 16px rgba(217, 179, 106, 0.35);
+    }
+}
+
+html[lang="ar"] .siteLink:not(.siteBrand) {
+    font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+    letter-spacing: 0;
+}
+
+/* ==========================================
+   EXPLORE PAGE NAVIGATION LINKS
+   ========================================== */
+
+.cosmereButtons a.siteLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1B201D;
+    color: #F1E5CB;
+    border: 1px solid #B9975B;
+    border-radius: 6px;
+
+    font-family: 'Lora', Georgia, serif;
+    text-align: center;
+}
+
+html[lang="ar"] .cosmereButtons a.siteLink {
+    font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cosmereButtons a.siteLink:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   HOMEPAGE NAVIGATION LINKS
+   ========================================== */
+
+.heroButtons a.siteLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1B201D;
+    color: #F1E5CB;
+    border: 1px solid #B9975B;
+    border-radius: 6px;
+
+    text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .heroButtons a.siteLink:hover {
+        background: #263329;
+        color: #F1E5CB;
+        border-color: #D9B36A;
+
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 8px 24px rgba(0, 0, 0, 0.4),
+            0 0 14px rgba(185, 151, 91, 0.16);
+    }
+}
+
+html[lang="ar"] .heroButtons a.siteLink {
+    font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+    letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heroButtons a.siteLink:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   WORLDHOPPER 2.0 — SHARED NAVIGATION
+   ========================================== */
+
+/* Highlight the current page or navigation section. */
+
+.siteHeader .siteNavButton[aria-current="page"],
+.siteHeader .siteNavButton[aria-current="location"] {
+    background: #263329;
+    color: #D9B36A;
+    border-color: #B9975B;
+
+    box-shadow:
+        0 0 10px rgba(217, 179, 106, 0.15);
+}
+
+
+/* Keyboard navigation accessibility. */
+
+.siteLink:focus-visible {
+    outline: 2px solid #D9B36A;
+    outline-offset: 4px;
+}
+
+
+/* Prevent navigation overflow on mobile devices. */
+
+@media (max-width: 700px) {
+
+    .siteNav {
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+}
+
+
+/* Additional support for very narrow screens. */
+
+@media (max-width: 360px) {
+
+    .siteHeaderInner {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "brand"
+            "navigation"
+            "language";
+
+        row-gap: 4px;
+    }
+
+    .siteHeader .siteNavButton {
+        white-space: normal;
+        text-align: center;
+    }
+
+}
+
+
+/* Respect the visitor's reduced-motion preference. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .siteLink {
+        transition: none;
+    }
+
+    .siteLink:hover,
+    .siteLink:active {
+        transform: none;
+    }
+
 }

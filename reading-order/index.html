@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Explore the complete Cosmere reading order, switch between suggested and publication orders, and track your reading progress.">
+
+    <title>Complete Cosmere Reading Order | Cosmere Worldhopper</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/jpeg" href="../images/favicon.jpg">
+</head>
+
+<body data-page="cosmereGuidePage">
+
+    <a class="skipLink" href="#siteMain" data-i18n="static.skip_to_main_content">
+        Skip to main content
+    </a>
+
+    <!-- SHARED NAVIGATION -->
+
+    <header class="siteHeader">
+        <div class="siteHeaderInner">
+
+            <a class="siteBrand siteLink" href="../" dir="ltr" lang="en"
+                aria-label="Cosmere Worldhopper - Return to Home" data-i18n-aria-label="attrs.brandHome">
+
+                <span class="siteBrandGold">Cosmere</span>
+                <span class="siteBrandLight">Worldhopper</span>
+
+            </a>
+
+            <nav class="siteNav" aria-label="Primary navigation" data-i18n-aria-label="attrs.primaryNav">
+
+                <a class="siteNavButton siteLink" href="../discover/" data-i18n="nav.discover">
+                    Discover
+                </a>
+
+                <a class="siteNavButton siteLink" href="../explore/" data-i18n="nav.explore">
+                    Explore
+                </a>
+
+                <a class="siteNavButton siteLink" href="./" aria-current="page" data-i18n="nav.readingOrder">
+                    Reading Order
+                </a>
+
+            </nav>
+
+            <!-- LANGUAGE SWITCHER -->
+
+            <div class="languageSwitcher" dir="ltr" role="group" aria-label="Website language"
+                data-i18n-aria-label="attrs.languageGroup">
+
+                <button type="button" class="languageCircle" data-language="en" lang="en" aria-label="Switch to English"
+                    data-i18n-aria-label="attrs.englishLanguage" onclick="setCosmereLanguage('en')">
+                    EN
+                </button>
+
+                <button type="button" class="languageCircle" data-language="ar" lang="ar"
+                    aria-label="التبديل إلى العربية" data-i18n-aria-label="attrs.arabicLanguage"
+                    onclick="setCosmereLanguage('ar')">
+                    ع
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- COMPLETE COSMERE READING ORDER -->
+
+    <main id="siteMain" tabindex="-1">
+
+        <div id="cosmereExplorer">
+
+            <div id="cosmereGuidePage">
+
+                <!-- BACK NAVIGATION -->
+
+                <div class="cosmereBackRow">
+                    <a class="siteLink" href="../explore/" data-i18n="static.back_back_to_the_cosmere">
+                        &larr; Back to The Cosmere
+                    </a>
+                </div>
+
+                <h1 data-i18n="static.complete_cosmere_reading_order">
+                    Complete Cosmere Reading Order
+                </h1>
+
+                <p data-i18n="static.explore_25_selected_cosmere_works_in_your_preferred_reading_orde">
+                    Explore 25 selected Cosmere works in your preferred reading order.
+                </p>
+
+                <!-- OVERALL COSMERE PROGRESS -->
+
+                <section class="cosmereProgressCard" aria-labelledby="cosmereProgressHeading">
+
+                    <div class="cosmereProgressTop">
+
+                        <h2 id="cosmereProgressHeading" data-i18n="static.your_cosmere_progress">
+                            Your Cosmere Progress
+                        </h2>
+
+                        <span id="cosmereProgressPercentage">0%</span>
+
+                    </div>
+
+                    <progress id="cosmereProgressBar" class="cosmereProgressBar" value="0" max="25"
+                        aria-label="Completed Cosmere books" data-i18n-aria-label="attrs.cosmereProgress">
+                    </progress>
+
+                    <p id="cosmereProgressText" aria-live="polite">
+                        0 of 25 books completed
+                    </p>
+
+                </section>
+
+                <!-- READING ORDER SWITCHER -->
+
+                <div class="cosmereOrderSwitch">
+
+                    <button type="button" id="suggestedOrderButton" onclick="renderCosmereReadingOrder('suggested')"
+                        data-i18n="static.suggested_reading_order">
+                        Suggested Reading Order
+                    </button>
+
+                    <button type="button" id="publicationOrderButton" onclick="renderCosmereReadingOrder('publication')"
+                        data-i18n="static.publication_order">
+                        Publication Order
+                    </button>
+
+                </div>
+
+                <!-- COSMERE BOOK SEARCH -->
+
+                <div class="cosmereSearchContainer">
+
+                    <label for="cosmereBookSearch" data-i18n="static.search_the_cosmere">
+                        Search the Cosmere
+                    </label>
+
+                    <input type="search" id="cosmereBookSearch" placeholder="Search for a book..."
+                        data-i18n-placeholder="attrs.searchPlaceholder" autocomplete="off"
+                        aria-controls="cosmereReadingList">
+
+                    <button type="button" id="clearCosmereBookSearch" class="cosmereSearchClear" hidden
+                        data-i18n="static.clear_search">
+                        Clear Search
+                    </button>
+
+                </div>
+
+                <!-- SEARCH RESULTS FEEDBACK -->
+
+                <p id="cosmereSearchStatus" class="cosmereSearchStatus" role="status" aria-live="polite" hidden>
+                </p>
+
+                <!-- JAVASCRIPT GENERATED READING LIST -->
+
+                <ol id="cosmereReadingList" class="cosmereReadingList">
+                </ol>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- SHARED JAVASCRIPT -->
+
+    <script src="../books.js"></script>
+    <script src="../translations.js"></script>
+    <script src="../script.js"></script>
+
+</body>
+
+</html>
