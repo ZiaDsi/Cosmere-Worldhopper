@@ -14,20 +14,50 @@ const COSMERE_SITE_ROOT = new URL("./", document.currentScript.src);
 function resolveCosmereAsset(path) {
     return new URL(path, COSMERE_SITE_ROOT).href;
 }
-
 /* ==========================================
-   COSMERE WORLDHOPPER — LANGUAGE SYSTEM
+   PERSONAL DATA SYSTEM — CONNECTION
    ========================================== */
 
-// Load the visitor's saved language.
-// English is the default.
+let cosmereStorageWarningShown = false;
+
+// Load personal data and migrate legacy records when necessary.
+function getWorldhopperData() {
+    return WorldhopperStorage.migrateLegacy(
+        COSMERE_BOOKS.map(book => book.id)
+    );
+}
+
+// Report storage problems without overwriting recoverable data.
+function reportCosmereStorageError(error) {
+    console.warn("Worldhopper personal data error:", error);
+
+    if (!cosmereStorageWarningShown) {
+        cosmereStorageWarningShown = true;
+
+        window.alert(
+            "Your personal data could not be accessed. " +
+            "Older saved progress may be displayed. " +
+            "New changes cannot be saved until the problem is resolved.\n\n" +
+            "تعذر الوصول إلى بياناتك الشخصية. " +
+            "قد يظهر تقدم القراءة السابق، ولن يتم حفظ التغييرات الجديدة حتى يتم حل المشكلة."
+        );
+    }
+}
+
 function getSavedCosmereLanguage() {
     try {
-        return localStorage.getItem(COSMERE_LANGUAGE_KEY) === "ar"
-            ? "ar"
-            : "en";
+        return getWorldhopperData().profile.language;
     } catch (error) {
-        return "en";
+        reportCosmereStorageError(error);
+
+        // Read-only fallback to the original preference.
+        try {
+            return localStorage.getItem(COSMERE_LANGUAGE_KEY) === "ar"
+                ? "ar"
+                : "en";
+        } catch {
+            return "en";
+        }
     }
 }
 
@@ -192,17 +222,20 @@ function applyCosmereLanguage() {
     refreshLocalizedCosmereContent();
 }
 
-// Change the language and remember the choice.
 function setCosmereLanguage(language) {
-    currentCosmereLanguage = language === "ar" ? "ar" : "en";
+    const selectedLanguage = language === "ar" ? "ar" : "en";
 
     try {
-        localStorage.setItem(
-            COSMERE_LANGUAGE_KEY,
-            currentCosmereLanguage
-        );
+        getWorldhopperData();
+
+        WorldhopperStorage.update(data => {
+            data.profile.language = selectedLanguage;
+        });
+
+        currentCosmereLanguage = selectedLanguage;
+
     } catch (error) {
-        console.warn("Language preference could not be saved:", error);
+        reportCosmereStorageError(error);
     }
 
     applyCosmereLanguage();
@@ -299,26 +332,81 @@ function getPageBooks(pageId) {
 /* -------------------- PERSISTENT PROGRESS -------------------- */
 
 function getCompletedCosmereBooks() {
-    try {
-        const saved = localStorage.getItem(COSMERE_PROGRESS_KEY);
-        if (!saved) return new Set();
-        const ids = JSON.parse(saved);
-        if (!Array.isArray(ids)) return new Set();
+    const validIds = new Set(
+        COSMERE_BOOKS.map(book => book.id)
+    );
 
-        const validIds = new Set(COSMERE_BOOKS.map(book => book.id));
-        return new Set(ids.filter(id => validIds.has(id)));
+    try {
+        const data = getWorldhopperData();
+
+        return new Set(
+            data.reading.completedBooks.filter(
+                id => validIds.has(id)
+            )
+        );
+
     } catch (error) {
-        console.warn("Could not load reading progress:", error);
-        return new Set();
+        reportCosmereStorageError(error);
+
+        // Read-only fallback to recoverable legacy progress.
+        try {
+            const ids = JSON.parse(
+                localStorage.getItem(COSMERE_PROGRESS_KEY)
+            );
+
+            return new Set(
+                Array.isArray(ids)
+                    ? ids.filter(id => validIds.has(id))
+                    : []
+            );
+        } catch {
+            return new Set();
+        }
     }
 }
 
-function saveCompletedCosmereBooks(completedIds) {
+function saveCosmereBookCompletion(bookId, completed) {
     try {
-        localStorage.setItem(COSMERE_PROGRESS_KEY, JSON.stringify([...completedIds]));
+        if (!COSMERE_BOOKS.some(book => book.id === bookId)) {
+            return false;
+        }
+
+        getWorldhopperData();
+
+        WorldhopperStorage.update(data => {
+            const reading = data.reading;
+            const completedIds = new Set(reading.completedBooks);
+
+            if (completed) {
+
+                // Record the date only for a new completion.
+                if (!completedIds.has(bookId)) {
+                    reading.completionDates[bookId] =
+                        new Date().toISOString();
+                }
+
+                completedIds.add(bookId);
+
+                // A completed book is no longer currently being read.
+                reading.currentlyReading =
+                    reading.currentlyReading.filter(
+                        id => id !== bookId
+                    );
+
+            } else {
+
+                completedIds.delete(bookId);
+                delete reading.completionDates[bookId];
+
+            }
+
+            reading.completedBooks = [...completedIds];
+        });
+
         return true;
+
     } catch (error) {
-        console.warn("Could not save reading progress:", error);
+        reportCosmereStorageError(error);
         return false;
     }
 }
@@ -423,15 +511,20 @@ function createCompletionControl(book, completedIds) {
     refreshCompletionLabel(checkbox);
 
     checkbox.addEventListener("change", () => {
-        // Always read current data; gallery and reading-order controls stay in sync.
-        const updated = getCompletedCosmereBooks();
-        if (checkbox.checked) updated.add(book.id);
-        else updated.delete(book.id);
 
-        if (!saveCompletedCosmereBooks(updated)) {
-            checkbox.checked = !checkbox.checked;
+        if (!saveCosmereBookCompletion(
+            book.id,
+            checkbox.checked
+        )) {
+            checkbox.checked =
+                getCompletedCosmereBooks().has(book.id);
+
             refreshCompletionLabel(checkbox);
-            window.alert(translateCosmereText("details.readError"));
+
+            window.alert(
+                translateCosmereText("details.readError")
+            );
+
             return;
         }
 
@@ -442,14 +535,27 @@ function createCompletionControl(book, completedIds) {
     return label;
 }
 
+/* -------------------- PERSONAL DATA SYNCHRONIZATION -------------------- */
+
+function refreshWorldhopperPersonalData() {
+    currentCosmereLanguage = getSavedCosmereLanguage();
+    applyCosmereLanguage();
+}
+
+// Synchronize changes made in another browser tab.
 window.addEventListener("storage", event => {
-    if (event.key === COSMERE_PROGRESS_KEY || event.key === null) {
-        syncVisibleCompletionControls();
-        refreshAllProgress();
+    if (
+        event.key === WorldhopperStorage.key ||
+        event.key === null
+    ) {
+        refreshWorldhopperPersonalData();
     }
-    if (event.key === COSMERE_LANGUAGE_KEY || event.key === null) {
-        currentCosmereLanguage = getSavedCosmereLanguage();
-        applyCosmereLanguage();
+});
+
+// Refresh personal data when returning to a cached page.
+window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+        refreshWorldhopperPersonalData();
     }
 });
 
