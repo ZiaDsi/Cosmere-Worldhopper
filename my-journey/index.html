@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Journey | Cosmere Worldhopper</title>
+
+    <meta name="description"
+        content="Track your Cosmere reading progress, manage your personal collection, and personalize your Worldhopper journey.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/jpeg" href="../images/favicon.jpg">
+</head>
+
+<body data-page="myJourneyPage">
+
+    <a class="skipLink" href="#siteMain" data-i18n="static.skip_to_main_content">
+        Skip to main content
+    </a>
+
+    <!-- SHARED NAVIGATION -->
+
+    <header class="siteHeader">
+        <div class="siteHeaderInner">
+
+            <a class="siteBrand siteLink" href="../" dir="ltr" lang="en"
+                aria-label="Cosmere Worldhopper - Return to Home" data-i18n-aria-label="attrs.brandHome">
+
+                <span class="siteBrandGold">Cosmere</span>
+                <span class="siteBrandLight">Worldhopper</span>
+
+            </a>
+
+            <nav class="siteNav" aria-label="Primary navigation" data-i18n-aria-label="attrs.primaryNav">
+
+                <a class="siteNavButton siteLink" href="../discover/" data-i18n="nav.discover">
+                    Discover
+                </a>
+
+                <a class="siteNavButton siteLink" href="../explore/" data-i18n="nav.explore">
+                    Explore
+                </a>
+
+                <a class="siteNavButton siteLink" href="../reading-order/" data-i18n="nav.readingOrder">
+                    Reading Order
+                </a>
+
+                <a class="siteNavButton siteLink" href="./" aria-current="page" data-i18n="nav.myJourney">
+                    My Journey
+                </a>
+            </nav>
+
+            <!-- LANGUAGE SWITCHER -->
+
+            <div class="languageSwitcher" dir="ltr" role="group" aria-label="Website language"
+                data-i18n-aria-label="attrs.languageGroup">
+
+                <button type="button" class="languageCircle" data-language="en" lang="en" aria-label="Switch to English"
+                    data-i18n-aria-label="attrs.englishLanguage" onclick="setCosmereLanguage('en')">
+                    EN
+                </button>
+
+                <button type="button" class="languageCircle" data-language="ar" lang="ar"
+                    aria-label="التبديل إلى العربية" data-i18n-aria-label="attrs.arabicLanguage"
+                    onclick="setCosmereLanguage('ar')">
+                    ع
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- COMPLETE COSMERE READING ORDER -->
+
+    <main id="siteMain" tabindex="-1">
+
+        <div id="myJourneyPage" class="myJourneyPage">
+
+            <!-- Page Introduction -->
+            <section class="journeyIntro">
+
+                <h1 data-i18n="static.my_journey">
+                    My Journey
+                </h1>
+
+                <p id="journeyWelcome" class="journeyWelcome" hidden>
+                </p>
+
+                <p data-i18n="static.my_journey_subtitle">
+                    Every world. Every story.
+                    Every step of your journey.
+                </p>
+
+            </section>
+
+
+            <!-- My Journey Navigation -->
+            <div class="journeyNavigation" role="group" aria-label="My Journey sections"
+                data-i18n-aria-label="attrs.journeyNavigation">
+
+                <button type="button" data-journey-section="overview" aria-controls="journeyOverview"
+                    aria-pressed="true" data-i18n="static.journey_overview">
+                    Overview
+                </button>
+
+                <button type="button" data-journey-section="books" aria-controls="journeyBooks" aria-pressed="false"
+                    data-i18n="static.journey_my_books">
+                    My Books
+                </button>
+
+                <button type="button" data-journey-section="preferences" aria-controls="journeyPreferences"
+                    aria-pressed="false" data-i18n="static.journey_preferences">
+                    Preferences
+                </button>
+
+            </div>
+
+
+            <!-- Overview Section -->
+            <section id="journeyOverview" class="journeyPanel" data-journey-panel="overview"
+                aria-labelledby="journeyOverviewHeading">
+
+                <h2 id="journeyOverviewHeading" data-i18n="static.journey_reading_overview">
+                    Your Reading Overview
+                </h2>
+
+                <div id="journeyOverviewContent">
+
+                    <p data-i18n="static.journey_overview_placeholder">
+                        Your reading statistics will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- My Books Section -->
+            <section id="journeyBooks" class="journeyPanel" data-journey-panel="books"
+                aria-labelledby="journeyBooksHeading" hidden>
+
+                <h2 id="journeyBooksHeading" data-i18n="static.journey_my_books">
+                    My Books
+                </h2>
+
+                <div id="journeyBooksContent">
+
+                    <!-- Search and Filters -->
+                    <div class="journeyCollectionFilters">
+
+                        <div class="journeyFilterField">
+
+                            <label for="journeyBookSearch" data-i18n="journey.searchBooks">
+                                Search Books
+                            </label>
+
+                            <input type="search" id="journeyBookSearch" placeholder="Search your personal collection..."
+                                data-i18n-placeholder="journey.searchPlaceholder" autocomplete="off">
+
+                        </div>
+
+
+                        <div class="journeyFilterField">
+
+                            <label for="journeyStatusFilter" data-i18n="journey.readingStatus">
+                                Reading Status
+                            </label>
+
+                            <select id="journeyStatusFilter">
+
+                                <option value="all" data-i18n="journey.allStatuses">
+                                    All Statuses
+                                </option>
+
+                                <option value="unread" data-i18n="journey.unread">
+                                    Unread
+                                </option>
+
+                                <option value="reading" data-i18n="journey.reading">
+                                    Reading
+                                </option>
+
+                                <option value="completed" data-i18n="journey.completed">
+                                    Completed
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="journeyFilterField">
+
+                            <label for="journeyCategoryFilter" data-i18n="journey.category">
+                                Category
+                            </label>
+
+                            <select id="journeyCategoryFilter">
+
+                                <option value="all" data-i18n="journey.allCategories">
+                                    All Categories
+                                </option>
+
+                                <option value="mistbornPage" data-i18n="static.mistborn">
+                                    Mistborn
+                                </option>
+
+                                <option value="stormlightPage" data-i18n="static.the_stormlight_archive">
+                                    The Stormlight Archive
+                                </option>
+
+                                <option value="standalonePage" data-i18n="static.standalone_works_and_other_worlds">
+                                    Standalones
+                                </option>
+
+                                <option value="secretProjectsPage" data-i18n="static.cosmere_secret_projects">
+                                    Secret Projects
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Collection Information -->
+                    <div class="journeyCollectionToolbar">
+
+                        <p id="journeyCollectionCount" role="status" aria-live="polite" tabindex="-1">
+                        </p>
+
+                        <button type="button" id="journeyClearFilters" class="journeyClearFilters"
+                            data-i18n="journey.clearFilters">
+                            Clear Filters
+                        </button>
+
+                    </div>
+
+
+                    <!-- Personal Book Collection -->
+                    <div id="journeyCollectionList" class="journeyCollectionList">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Preferences Section -->
+            <section id="journeyPreferences" class="journeyPanel" data-journey-panel="preferences"
+                aria-labelledby="journeyPreferencesHeading" hidden>
+
+                <h2 id="journeyPreferencesHeading" data-i18n="static.journey_preferences">
+                    Preferences
+                </h2>
+
+                <div id="journeyPreferencesContent">
+
+                    <!-- Display Name -->
+                    <section class="journeyPreferenceCard">
+
+                        <h3 data-i18n="journey.personalPreferences">
+                            Personal Preferences
+                        </h3>
+
+                        <form id="journeyProfileForm">
+
+                            <div class="journeyPreferenceField">
+
+                                <label for="journeyDisplayName" data-i18n="journey.displayName">
+                                    Display Name
+                                </label>
+
+                                <input type="text" id="journeyDisplayName" maxlength="80" placeholder="Worldhopper"
+                                    autocomplete="off" dir="auto" aria-describedby="journeyDisplayNameHint">
+
+                                <div class="journeyPreferenceHint">
+
+                                    <span id="journeyDisplayNameHint" data-i18n="journey.displayNameHint">
+                                        Optional. No real name is required.
+                                    </span>
+
+                                    <span id="journeyNameCount" dir="ltr">
+                                        0/80
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit" id="journeySaveProfile" class="journeyPreferenceButton"
+                                data-i18n="journey.saveDisplayName">
+                                Save Display Name
+                            </button>
+
+                        </form>
+
+                        <p id="journeyProfileMessage" class="journeyProfileMessage" role="status" aria-live="polite"
+                            hidden>
+                        </p>
+
+                    </section>
+
+
+                    <!-- Language Preferences -->
+                    <section class="journeyPreferenceCard">
+
+                        <fieldset class="journeyLanguageFieldset">
+
+                            <legend data-i18n="journey.preferredLanguage">
+                                Preferred Language
+                            </legend>
+
+                            <label class="journeyLanguageOption">
+
+                                <input type="radio" name="journeyLanguage" value="en">
+
+                                <span lang="en" dir="ltr">English</span>
+
+                            </label>
+
+                            <label class="journeyLanguageOption">
+
+                                <input type="radio" name="journeyLanguage" value="ar">
+
+                                <span lang="ar" dir="rtl">العربية</span>
+
+                            </label>
+
+                        </fieldset>
+
+                        <p class="journeyPreferenceDescription" data-i18n="journey.languageHint">
+                            Your selected language applies across
+                            the entire website.
+                        </p>
+
+                    </section>
+
+                    <!-- Personal Data Management -->
+                    <section class="journeyPreferenceCard">
+
+                        <h3 data-i18n="journey.manageData">
+                            Manage Your Personal Data
+                        </h3>
+
+                        <p id="journeyStorageStatus" class="journeyStorageStatus" role="status">
+                        </p>
+
+
+                        <!-- Export Backup -->
+                        <div class="journeyDataAction">
+
+                            <h4 data-i18n="journey.exportTitle">
+                                Export Personal Data
+                            </h4>
+
+                            <p data-i18n="journey.exportDescription">
+                                Download your personal journey as a JSON backup.
+                            </p>
+
+                            <button type="button" id="journeyExportBackup" class="journeyDataButton"
+                                data-i18n="journey.exportBackup">
+                                Export Backup
+                            </button>
+
+                        </div>
+
+
+                        <!-- Import Backup -->
+                        <div class="journeyDataAction">
+
+                            <h4 data-i18n="journey.importTitle">
+                                Import Personal Data
+                            </h4>
+
+                            <p data-i18n="journey.importDescription">
+                                Restore your journey from a previously saved backup.
+                            </p>
+
+                            <input type="file" id="journeyBackupFile" accept=".json,application/json"
+                                aria-label="Choose JSON backup" data-i18n-aria-label="journey.chooseBackup" hidden>
+
+                            <button type="button" id="journeyImportBackup" class="journeyDataButton"
+                                data-i18n="journey.chooseBackup">
+                                Choose Backup
+                            </button>
+
+                        </div>
+
+
+                        <!-- Data Recovery -->
+                        <div class="journeyDataAction">
+
+                            <h4 data-i18n="journey.recoveryTitle">
+                                Data Recovery
+                            </h4>
+
+                            <p data-i18n="journey.recoveryDescription">
+                                Export original storage records for possible
+                                recovery, including damaged records.
+                            </p>
+
+                            <button type="button" id="journeyExportRecovery" class="journeyDataButton"
+                                data-i18n="journey.exportRecovery">
+                                Export Recovery Data
+                            </button>
+
+                        </div>
+
+
+                        <!-- Reset Personal Data -->
+                        <div class="journeyDataAction journeyDangerZone">
+
+                            <h4 data-i18n="journey.resetTitle">
+                                Reset Personal Data
+                            </h4>
+
+                            <p data-i18n="journey.resetDescription">
+                                Permanently remove your reading progress,
+                                preferences and other personal records.
+                            </p>
+
+                            <button type="button" id="journeyResetData" class="journeyDataButton journeyDangerButton"
+                                data-i18n="journey.resetData">
+                                Reset Data
+                            </button>
+
+                        </div>
+
+
+                        <!-- Operation Feedback -->
+                        <p id="journeyDataMessage" class="journeyDataMessage" role="status" aria-live="polite" hidden>
+                        </p>
+
+                    </section>
+                    
+                    <!-- Privacy Information -->
+                    <section class="journeyPreferenceCard">
+
+                        <h3 data-i18n="journey.privacyTitle">
+                            Your Privacy
+                        </h3>
+
+                        <p class="journeyPreferenceDescription" data-i18n="journey.privacyDescription">
+                            Your personal preferences and reading records
+                            are stored locally in your browser.
+                            No account is required.
+                        </p>
+
+                        <p class="journeyPreferenceDescription" data-i18n="journey.storageWarning">
+                            Clearing your browser's site data may remove
+                            your saved journey.
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- SHARED JAVASCRIPT -->
+
+    <script src="../books.js"></script>
+    <script src="../translations.js"></script>
+    <script src="../storage.js"></script>
+    <script src="../script.js"></script>
+    <script src="../my-journey.js"></script>
+
+</body>
+
+</html>

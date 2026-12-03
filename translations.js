@@ -353,3 +353,501 @@ const COSMERE_ARABIC_DESCRIPTIONS = {
     "isles_of_the_emberdark": "في عصر بعيد من تاريخ الكوزمير، تتوسع حضارات قوية ترتاد الفضاء في نفوذها عبر النجوم. ينتمي سادس الغسق، الصياد الماهر القادم من جزيرة باتجي القاتلة، إلى شعب تربطه علاقة فريدة بطيور خارقة تُعرف باسم آفيار. لكن وصول غرباء متقدمين تقنيًا يهدد استقلال شعبه وأسلوب حياتهم. وعزمًا على إيجاد مستقبل لهم، يعبر دَسك بوابة غامضة إلى الإمبردارك، وهو نطاق عجيب يصل بين عوالم متباعدة. وفي الوقت نفسه، تسافر ستارلينغ، وهي تنين شابة حبيسة هيئة بشرية، مع طاقم سفينة فضائية متعثر باتت حريته مهددة. وحين تتيح خريطة قديمة فرصة لاكتشاف ثمين، تتقارب مهماتهما المنفصلة نحو الألغاز نفسها. تستكشف رحلتاهما معًا مجرة تتشابك فيها على نحو متزايد قوى السحر القديم والتقنية المتطورة.",
     "the_fires_of_december": "في مملكة منسية تقوم حياتها على أنهار جارية من دماء الشياطين متعددة الألوان، نشأت يتيمة شابة تُدعى ديسيمبر تحاول العثور على مكانها في مجتمع يتوقع منها اتباع طريق مرسوم سلفًا. لكن تجربة استثنائية تكشف لها اقتراب وباء مدمر، فتكتشف أن أنهار الدم الغامضة التي تعبر المملكة قد تصبح قريبًا مصدر كارثة لا تُتصوّر. ولأن نفوذها ضئيل ولا سبب يدعو أصحاب السلطة إلى تصديق تحذيراتها، تنطلق ديسيمبر على امتداد النهر البنفسجي لتصل إلى البلاط الملكي قبل وقوع الكارثة. ويرافقها كاهنة كثيرة الكلام ومصمم أزياء طموح، وعليها اجتياز مؤامرات سياسية خطيرة ومجتمعات غير مألوفة والتعامل مع شخصيات نافذة قد تملك مفتاح إنقاذ وطنها."
 };
+/* ==========================================
+   MY JOURNEY — TRANSLATIONS
+   ========================================== */
+
+COSMERE_TRANSLATIONS.en.nav.myJourney = "My Journey";
+COSMERE_TRANSLATIONS.ar.nav.myJourney = "رحلتي";
+
+
+Object.assign(COSMERE_TRANSLATIONS.en.static, {
+
+    my_journey: "My Journey",
+
+    my_journey_subtitle:
+        "Every world. Every story. Every step of your journey.",
+
+    my_journey_description:
+        "Track your Cosmere reading progress, manage your personal collection, and personalize your Worldhopper journey.",
+
+    journey_overview: "Overview",
+
+    journey_my_books: "My Books",
+
+    journey_preferences: "Preferences",
+
+    journey_reading_overview: "Your Reading Overview",
+
+    journey_overview_placeholder:
+        "Your reading statistics will appear here.",
+
+    journey_books_placeholder:
+        "Your personal reading collection will appear here.",
+
+    journey_preferences_placeholder:
+        "Personalize and manage your journey here."
+
+});
+
+
+Object.assign(COSMERE_TRANSLATIONS.ar.static, {
+
+    my_journey: "رحلتي",
+
+    my_journey_subtitle:
+        "كل عالم، وكل قصة، وكل خطوة في رحلتك.",
+
+    my_journey_description:
+        "تابع تقدمك في قراءة الكوزمير، وأدر مجموعتك القرائية، وخصص رحلتك عبر عوالم الكوزمير.",
+
+    journey_overview: "نظرة عامة",
+
+    journey_my_books: "كتبي",
+
+    journey_preferences: "التفضيلات",
+
+    journey_reading_overview: "نظرة عامة على قراءتك",
+
+    journey_overview_placeholder:
+        "ستظهر إحصائيات قراءتك هنا.",
+
+    journey_books_placeholder:
+        "ستظهر مجموعتك القرائية الشخصية هنا.",
+
+    journey_preferences_placeholder:
+        "خصص رحلتك وأدر تفضيلاتك هنا."
+
+});
+
+
+COSMERE_TRANSLATIONS.en.attrs.journeyNavigation =
+    "My Journey sections";
+
+COSMERE_TRANSLATIONS.ar.attrs.journeyNavigation =
+    "أقسام رحلتي";
+
+/* ==========================================
+   MY JOURNEY — DASHBOARD TRANSLATIONS
+   ========================================== */
+
+COSMERE_TRANSLATIONS.en.journey = {
+
+    overall: "Cosmere Progress",
+
+    remaining: "{count} works remaining",
+
+    completed: "Completed",
+
+    reading: "Reading",
+
+    unread: "Unread",
+
+    currentlyReading: "Currently Reading",
+
+    noReading:
+        "You are not currently reading any books.",
+
+    bySeries: "Progress by Series",
+
+    dataError:
+        "Your reading statistics could not be loaded. Your saved records have not been deleted."
+
+};
+
+
+COSMERE_TRANSLATIONS.ar.journey = {
+
+    overall: "تقدم قراءة الكوزمير",
+
+    remaining: "الأعمال المتبقية: {count}",
+
+    completed: "مكتمل",
+
+    reading: "قيد القراءة",
+
+    unread: "لم يُقرأ",
+
+    currentlyReading: "أقرأ حاليًا",
+
+    noReading:
+        "لا توجد كتب قيد القراءة حاليًا.",
+
+    bySeries: "التقدم حسب السلسلة",
+
+    dataError:
+        "تعذر تحميل إحصائيات القراءة. لم يتم حذف سجلاتك المحفوظة."
+
+};
+
+/* ==========================================
+   MY JOURNEY — READING STATUS TRANSLATIONS
+   ========================================== */
+
+Object.assign(COSMERE_TRANSLATIONS.en.journey, {
+
+    markAsReading: "Mark as Reading",
+
+    stopReading: "Stop Reading",
+
+    markAsReadingAria:
+        "Mark {title} as currently reading",
+
+    stopReadingAria:
+        "Stop reading {title}"
+
+});
+
+
+Object.assign(COSMERE_TRANSLATIONS.ar.journey, {
+
+    markAsReading: "تحديد كقيد القراءة",
+
+    stopReading: "إيقاف القراءة",
+
+    markAsReadingAria:
+        "تحديد {title} كقيد القراءة",
+
+    stopReadingAria:
+        "إيقاف قراءة {title}"
+
+});
+/* ==========================================
+   MY JOURNEY — PERSONAL COLLECTION TRANSLATIONS
+   ========================================== */
+
+Object.assign(COSMERE_TRANSLATIONS.en.journey, {
+
+    searchBooks: "Search Books",
+
+    searchPlaceholder:
+        "Search your personal collection...",
+
+    readingStatus: "Reading Status",
+
+    allStatuses: "All Statuses",
+
+    category: "Category",
+
+    allCategories: "All Categories",
+
+    clearFilters: "Clear Filters",
+
+    collectionCount:
+        "Showing {matches} of {total} works",
+
+    noMatchingBooks:
+        "No books match your current search and filters.",
+
+    completedOn:
+        "Completed on {date}",
+
+    unknownCompletionDate:
+        "Completion date not recorded",
+
+    changeStatusAria:
+        "Change reading status for {title}",
+
+    viewStatusBooks:
+        "View {status} books"
+
+});
+
+
+Object.assign(COSMERE_TRANSLATIONS.ar.journey, {
+
+    searchBooks: "البحث عن الكتب",
+
+    searchPlaceholder:
+        "ابحث في مجموعتك القرائية...",
+
+    readingStatus: "حالة القراءة",
+
+    allStatuses: "جميع الحالات",
+
+    category: "الفئة",
+
+    allCategories: "جميع الفئات",
+
+    clearFilters: "مسح الفلاتر",
+
+    collectionCount:
+        "عرض {matches} من أصل {total} عملًا",
+
+    noMatchingBooks:
+        "لا توجد كتب مطابقة للبحث والفلاتر الحالية.",
+
+    completedOn:
+        "اكتملت القراءة في {date}",
+
+    unknownCompletionDate:
+        "تاريخ إكمال القراءة غير مسجل",
+
+    changeStatusAria:
+        "تغيير حالة قراءة {title}",
+
+    viewStatusBooks:
+        "عرض الكتب — {status}"
+
+});
+
+/* ==========================================
+   MY JOURNEY — USER PREFERENCES TRANSLATIONS
+   ========================================== */
+
+Object.assign(COSMERE_TRANSLATIONS.en.journey, {
+
+    welcome: "Welcome, {name}.",
+
+    personalPreferences:
+        "Personal Preferences",
+
+    displayName:
+        "Display Name",
+
+    displayNameHint:
+        "Optional. No real name is required.",
+
+    saveDisplayName:
+        "Save Display Name",
+
+    profileSaved:
+        "Display name saved successfully.",
+
+    profileSaveError:
+        "Your display name could not be saved. Please try again.",
+
+    preferredLanguage:
+        "Preferred Language",
+
+    languageHint:
+        "Your selected language applies across the entire website.",
+
+    privacyTitle:
+        "Your Privacy",
+
+    privacyDescription:
+        "Your personal preferences and reading records are stored locally in your browser. No account is required.",
+
+    storageWarning:
+        "Clearing your browser's site data may remove your saved journey."
+
+});
+
+Object.assign(COSMERE_TRANSLATIONS.ar.journey, {
+
+    welcome: "مرحبًا، {name}.",
+
+    personalPreferences:
+        "التفضيلات الشخصية",
+
+    displayName:
+        "اسم العرض",
+
+    displayNameHint:
+        "اختياري، ولا يلزم استخدام اسمك الحقيقي.",
+
+    saveDisplayName:
+        "حفظ اسم العرض",
+
+    profileSaved:
+        "تم حفظ اسم العرض بنجاح.",
+
+    profileSaveError:
+        "تعذر حفظ اسم العرض. يرجى المحاولة مرة أخرى.",
+
+    preferredLanguage:
+        "اللغة المفضلة",
+
+    languageHint:
+        "يتم تطبيق اللغة المختارة على الموقع بالكامل.",
+
+    privacyTitle:
+        "خصوصيتك",
+
+    privacyDescription:
+        "تُحفظ تفضيلاتك الشخصية وسجلات قراءتك محليًا في متصفحك، دون الحاجة إلى حساب.",
+
+    storageWarning:
+        "قد يؤدي مسح بيانات الموقع من المتصفح إلى فقدان رحلتك المحفوظة."
+
+});
+
+/* ==========================================
+   MY JOURNEY — DATA MANAGEMENT TRANSLATIONS
+   ========================================== */
+
+Object.assign(COSMERE_TRANSLATIONS.en.journey, {
+
+    manageData: "Manage Your Personal Data",
+
+    exportTitle: "Export Personal Data",
+
+    exportDescription:
+        "Download your personal journey as a JSON backup. Keep this file somewhere safe.",
+
+    exportBackup: "Export Backup",
+
+    importTitle: "Import Personal Data",
+
+    importDescription:
+        "Restore a previously saved backup or transfer your journey from another device.",
+
+    chooseBackup: "Choose Backup",
+
+    recoveryTitle: "Data Recovery",
+
+    recoveryDescription:
+        "Export original storage records for possible recovery, including damaged records. Recovery files are not regular importable backups.",
+
+    exportRecovery: "Export Recovery Data",
+
+    resetTitle: "Reset Personal Data",
+
+    resetDescription:
+        "Permanently remove your reading progress, preferences, passport records and saved releases. Export a backup first.",
+
+    resetData: "Reset Data",
+
+
+    storage_ready:
+        "Personal data is healthy.",
+
+    storage_missing:
+        "No personal data record has been created yet.",
+
+    storage_damaged:
+        "Your personal data is damaged. Export recovery data or restore a valid backup.",
+
+    storage_unsupported:
+        "Your saved data uses an unsupported schema version.",
+
+    storage_unavailable:
+        "Browser storage is currently inaccessible.",
+
+
+    backupExported:
+        "Backup download started. Keep the file somewhere safe.",
+
+    recoveryExported:
+        "Recovery data download started.",
+
+    exportError:
+        "The file could not be exported. Please try again.",
+
+    importPreview:
+        "Backup preview:\nCompleted works: {completed}\nCurrently reading: {reading}",
+
+    confirmImport:
+        "Importing this backup will replace your existing personal data and preferences. Do you want to continue?",
+
+    confirmRecovery:
+        "This will replace your damaged personal record. We recommend exporting recovery data first. Do you want to continue?",
+
+    importSuccess:
+        "Your personal journey has been restored successfully.",
+
+    recoverySuccess:
+        "Your damaged personal record has been replaced successfully.",
+
+    importError:
+        "The backup could not be restored. It may be invalid, unsupported, or storage may be unavailable.",
+
+    confirmReset:
+        "Are you sure you want to permanently reset your personal data?\n\nYour reading progress, completion dates, preferences, passport and release watchlist will be removed.\n\nWe recommend exporting a backup first.",
+
+    resetSuccess:
+        "Your personal data has been reset successfully.",
+
+    resetError:
+        "The reset could not be completed. Some changes may have been saved. Please check your personal data before trying again."
+
+});
+
+
+Object.assign(COSMERE_TRANSLATIONS.ar.journey, {
+
+    manageData: "إدارة بياناتك الشخصية",
+
+    exportTitle: "تصدير البيانات الشخصية",
+
+    exportDescription:
+        "نزّل رحلتك الشخصية كنسخة احتياطية بصيغة JSON، واحتفظ بالملف في مكان آمن.",
+
+    exportBackup: "تصدير نسخة احتياطية",
+
+    importTitle: "استيراد البيانات الشخصية",
+
+    importDescription:
+        "استعد نسخة احتياطية محفوظة سابقًا أو انقل رحلتك من جهاز آخر.",
+
+    chooseBackup: "اختيار نسخة احتياطية",
+
+    recoveryTitle: "استعادة البيانات",
+
+    recoveryDescription:
+        "صدّر سجلات التخزين الأصلية، بما فيها السجلات التالفة، لإمكانية استعادتها. ملفات الاستعادة ليست نسخًا احتياطية قابلة للاستيراد مباشرة.",
+
+    exportRecovery: "تصدير بيانات الاستعادة",
+
+    resetTitle: "إعادة تعيين البيانات الشخصية",
+
+    resetDescription:
+        "احذف تقدم القراءة والتفضيلات وسجلات جواز السفر والإصدارات المحفوظة نهائيًا. صدّر نسخة احتياطية أولًا.",
+
+    resetData: "إعادة تعيين البيانات",
+
+
+    storage_ready:
+        "بياناتك الشخصية سليمة.",
+
+    storage_missing:
+        "لم يتم إنشاء سجل للبيانات الشخصية بعد.",
+
+    storage_damaged:
+        "بياناتك الشخصية تالفة. صدّر بيانات الاستعادة أو استعد نسخة احتياطية سليمة.",
+
+    storage_unsupported:
+        "تستخدم بياناتك المحفوظة إصدارًا غير مدعوم من نظام التخزين.",
+
+    storage_unavailable:
+        "يتعذر الوصول إلى مساحة التخزين في المتصفح حاليًا.",
+
+
+    backupExported:
+        "بدأ تنزيل النسخة الاحتياطية. احتفظ بالملف في مكان آمن.",
+
+    recoveryExported:
+        "بدأ تنزيل بيانات الاستعادة.",
+
+    exportError:
+        "تعذر تصدير الملف. يرجى المحاولة مرة أخرى.",
+
+    importPreview:
+        "معاينة النسخة الاحتياطية:\nالأعمال المكتملة: {completed}\nقيد القراءة: {reading}",
+
+    confirmImport:
+        "سيؤدي استيراد هذه النسخة الاحتياطية إلى استبدال بياناتك الشخصية وتفضيلاتك الحالية. هل تريد المتابعة؟",
+
+    confirmRecovery:
+        "سيؤدي هذا الإجراء إلى استبدال سجل بياناتك التالف. نوصي بتصدير بيانات الاستعادة أولًا. هل تريد المتابعة؟",
+
+    importSuccess:
+        "تمت استعادة رحلتك الشخصية بنجاح.",
+
+    recoverySuccess:
+        "تم استبدال سجل بياناتك التالف بنجاح.",
+
+    importError:
+        "تعذرت استعادة النسخة الاحتياطية. قد يكون الملف غير صالح أو غير مدعوم، أو قد تكون مساحة التخزين غير متاحة.",
+
+    confirmReset:
+        "هل أنت متأكد من رغبتك في إعادة تعيين بياناتك الشخصية نهائيًا؟\n\nسيتم حذف تقدم القراءة وتواريخ الإكمال والتفضيلات وجواز السفر وقائمة الإصدارات المحفوظة.\n\nنوصي بتصدير نسخة احتياطية أولًا.",
+
+    resetSuccess:
+        "تمت إعادة تعيين بياناتك الشخصية بنجاح.",
+
+    resetError:
+        "تعذر إكمال إعادة التعيين. ربما تم حفظ بعض التغييرات. تحقق من بياناتك الشخصية قبل المحاولة مجددًا."
+
+});

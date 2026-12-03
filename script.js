@@ -115,6 +115,10 @@ function localizeCosmereBookFacts(book, position = null, total = null) {
 
 const COSMERE_PAGE_METADATA = {
 
+    myJourneyPage: {
+        title: "static.my_journey",
+        description: "static.my_journey_description"
+    },
     introduction: {
         title: "static.discover_the_cosmere",
         description: "static.the_cosmere_is_an_interconnected_fantasy_universe_created_by_aut"
@@ -220,6 +224,10 @@ function applyCosmereLanguage() {
     // Update content that script.js generated earlier, without closing open
     // detail panels or revealing any protected descriptions.
     refreshLocalizedCosmereContent();
+
+    document.dispatchEvent(
+        new Event("worldhopper:personal-data-changed")
+    );
 }
 
 function setCosmereLanguage(language) {
@@ -365,50 +373,141 @@ function getCompletedCosmereBooks() {
     }
 }
 
-function saveCosmereBookCompletion(bookId, completed) {
-    try {
-        if (!COSMERE_BOOKS.some(book => book.id === bookId)) {
-            return false;
+/* ==========================================
+   READING STATUS MANAGEMENT
+   ========================================== */
+
+function applyCosmereReadingStatus(data, bookId, status) {
+
+    if (!COSMERE_BOOKS.some(book => book.id === bookId)) {
+        throw new Error("Unknown book ID.");
+    }
+
+    if (!["unread", "reading", "completed"].includes(status)) {
+        throw new Error("Invalid reading status.");
+    }
+
+    const reading = data.reading;
+
+    const completedIds = new Set(
+        reading.completedBooks
+    );
+
+    const readingIds = new Set(
+        reading.currentlyReading
+    );
+
+
+    if (status === "completed") {
+
+        // Record a date only for a new completion.
+        if (!completedIds.has(bookId)) {
+
+            reading.completionDates[bookId] =
+                new Date().toISOString();
+
         }
+
+        completedIds.add(bookId);
+        readingIds.delete(bookId);
+
+    } else {
+
+        completedIds.delete(bookId);
+        delete reading.completionDates[bookId];
+
+        if (status === "reading") {
+
+            readingIds.add(bookId);
+
+        } else {
+
+            readingIds.delete(bookId);
+
+        }
+
+    }
+
+
+    reading.completedBooks = [...completedIds];
+    reading.currentlyReading = [...readingIds];
+
+}
+
+
+function saveCosmereReadingStatus(bookId, status) {
+
+    try {
 
         getWorldhopperData();
 
         WorldhopperStorage.update(data => {
-            const reading = data.reading;
-            const completedIds = new Set(reading.completedBooks);
 
-            if (completed) {
+            applyCosmereReadingStatus(
+                data,
+                bookId,
+                status
+            );
 
-                // Record the date only for a new completion.
-                if (!completedIds.has(bookId)) {
-                    reading.completionDates[bookId] =
-                        new Date().toISOString();
-                }
-
-                completedIds.add(bookId);
-
-                // A completed book is no longer currently being read.
-                reading.currentlyReading =
-                    reading.currentlyReading.filter(
-                        id => id !== bookId
-                    );
-
-            } else {
-
-                completedIds.delete(bookId);
-                delete reading.completionDates[bookId];
-
-            }
-
-            reading.completedBooks = [...completedIds];
         });
 
         return true;
 
     } catch (error) {
+
         reportCosmereStorageError(error);
+
         return false;
+
     }
+
+}
+
+
+function getCurrentlyReadingCosmereBooks() {
+
+    try {
+
+        const data = getWorldhopperData();
+
+        return new Set(
+            data.reading.currentlyReading
+        );
+
+    } catch (error) {
+
+        reportCosmereStorageError(error);
+
+        return new Set();
+
+    }
+
+}
+
+
+function changeCosmereReadingStatus(bookId, status) {
+
+    if (!saveCosmereReadingStatus(bookId, status)) {
+
+        syncVisibleCompletionControls();
+
+        window.alert(
+            translateCosmereText("details.readError")
+        );
+
+        return false;
+
+    }
+
+    syncVisibleCompletionControls();
+    refreshAllProgress();
+
+    document.dispatchEvent(
+        new Event("worldhopper:personal-data-changed")
+    );
+
+    return true;
+
 }
 
 function calculateProgress(books, completedIds) {
@@ -487,52 +586,158 @@ function refreshCompletionLabel(checkbox) {
         { title: checkbox.dataset.bookTitle }));
 }
 
+function refreshReadingStatusButton(button, readingIds) {
+
+    const isReading = readingIds.has(
+        button.dataset.bookId
+    );
+
+    button.dataset.reading = String(isReading);
+
+    button.classList.toggle(
+        "isReading",
+        isReading
+    );
+
+    button.textContent = translateCosmereText(
+        isReading
+            ? "journey.stopReading"
+            : "journey.markAsReading"
+    );
+
+    button.setAttribute(
+        "aria-label",
+        translateCosmereText(
+            isReading
+                ? "journey.stopReadingAria"
+                : "journey.markAsReadingAria",
+            { title: button.dataset.bookTitle }
+        )
+    );
+
+}
+
+
 function syncVisibleCompletionControls() {
-    const completedIds = getCompletedCosmereBooks();
-    document.querySelectorAll(".cosmereCompletionCheckbox[data-book-id]").forEach(checkbox => {
-        checkbox.checked = completedIds.has(checkbox.dataset.bookId);
+
+    const completedIds =
+        getCompletedCosmereBooks();
+
+    const readingIds =
+        getCurrentlyReadingCosmereBooks();
+
+
+    document.querySelectorAll(
+        ".cosmereCompletionCheckbox[data-book-id]"
+    ).forEach(checkbox => {
+
+        checkbox.checked = completedIds.has(
+            checkbox.dataset.bookId
+        );
+
         refreshCompletionLabel(checkbox);
+
     });
+
+
+    document.querySelectorAll(
+        ".cosmereReadingStatusButton[data-book-id]"
+    ).forEach(button => {
+
+        refreshReadingStatusButton(
+            button,
+            readingIds
+        );
+
+    });
+
 }
 
 function createCompletionControl(book, completedIds) {
+
+    const container = document.createElement("div");
+
+    container.className = "cosmereStatusControls";
+
+
+    /* EXISTING COMPLETION CHECKBOX */
+
     const label = document.createElement("label");
+
     label.className = "cosmereCompletionLabel";
 
     const checkbox = document.createElement("input");
+
     checkbox.type = "checkbox";
+
     checkbox.className = "cosmereCompletionCheckbox";
+
     checkbox.dataset.bookId = book.id;
     checkbox.dataset.bookTitle = book.title;
+
     checkbox.checked = completedIds.has(book.id);
 
     const text = document.createElement("span");
+
     label.append(checkbox, text);
+
     refreshCompletionLabel(checkbox);
+
 
     checkbox.addEventListener("change", () => {
 
-        if (!saveCosmereBookCompletion(
+        changeCosmereReadingStatus(
             book.id,
             checkbox.checked
-        )) {
-            checkbox.checked =
-                getCompletedCosmereBooks().has(book.id);
+                ? "completed"
+                : "unread"
+        );
 
-            refreshCompletionLabel(checkbox);
-
-            window.alert(
-                translateCosmereText("details.readError")
-            );
-
-            return;
-        }
-
-        syncVisibleCompletionControls();
-        refreshAllProgress();
     });
 
-    return label;
+
+    /* NEW READING STATUS BUTTON */
+
+    const readingButton = document.createElement("button");
+
+    readingButton.type = "button";
+
+    readingButton.className =
+        "cosmereReadingStatusButton";
+
+    readingButton.dataset.bookId = book.id;
+
+    readingButton.dataset.bookTitle = book.title;
+
+
+    refreshReadingStatusButton(
+        readingButton,
+        getCurrentlyReadingCosmereBooks()
+    );
+
+
+    readingButton.addEventListener("click", () => {
+
+        const isReading =
+            readingButton.dataset.reading === "true";
+
+        changeCosmereReadingStatus(
+            book.id,
+            isReading
+                ? "unread"
+                : "reading"
+        );
+
+    });
+
+
+    container.append(
+        label,
+        readingButton
+    );
+
+    return container;
+
 }
 
 /* -------------------- PERSONAL DATA SYNCHRONIZATION -------------------- */
