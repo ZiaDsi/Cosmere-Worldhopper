@@ -4270,7 +4270,7 @@ body[data-page="cosmereMenu"] .exploreOverview {
     max-width: 1000px;
     margin: 0 auto;
     padding: clamp(12px, 2.6vw, 26px);
-    background: rgba(17, 23, 19, 0.94);
+    background: rgba(17, 23, 19, 0.80);
     border: 1px solid rgba(185, 151, 91, 0.34);
     border-radius: 16px;
     text-align: center;
@@ -4308,7 +4308,7 @@ body[data-page="cosmereMenu"] .exploreOverview h1 {
     min-height: 116px;
     gap: 10px;
     padding: clamp(14px, 2.5vw, 22px) clamp(8px, 2vw, 18px);
-    background: #1B241D;
+    background: rgba(27, 36, 29, 0.90);
     border: 1px solid rgba(185, 151, 91, 0.58);
     border-radius: 12px;
     color: #F1E5CB;
@@ -4357,7 +4357,7 @@ body[data-page="cosmereMenu"] .exploreOverview h1 {
 
 @media (hover: hover) and (pointer: fine) {
     .exploreOverview .exploreCard:hover {
-        background: #263329;
+        background: rgba(38, 51, 41, 0.90);
         color: #F1E5CB;
         border-color: #E5BE70;
         box-shadow: 0 0 16px rgba(217, 179, 106, 0.24);
