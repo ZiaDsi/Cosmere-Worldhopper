@@ -851,3 +851,26 @@ Object.assign(COSMERE_TRANSLATIONS.ar.journey, {
         "تعذر إكمال إعادة التعيين. ربما تم حفظ بعض التغييرات. تحقق من بياناتك الشخصية قبل المحاولة مجددًا."
 
 });
+
+/* ==========================================
+   EXPLORE — BOOKS & READING JOURNEY
+   ========================================== */
+Object.assign(COSMERE_TRANSLATIONS.en.static, {
+    explore_cosmere_heading: "Explore the Cosmere",
+    explore_cosmere_subtitle: "Discover the worlds and begin your journey.",
+    explore_standalone_short: "Standalone Works",
+    explore_secret_projects_short: "Secret Projects",
+    explore_reading_journey: "Your Reading Journey",
+    explore_reading_order_summary: "Plan your journey through the Cosmere.",
+    explore_my_journey_summary: "Track your progress and manage your collection."
+});
+
+Object.assign(COSMERE_TRANSLATIONS.ar.static, {
+    explore_cosmere_heading: "استكشف الكوزمير",
+    explore_cosmere_subtitle: "اكتشف العوالم وابدأ رحلتك.",
+    explore_standalone_short: "الأعمال المستقلة",
+    explore_secret_projects_short: "المشاريع السرية",
+    explore_reading_journey: "رحلتك القرائية",
+    explore_reading_order_summary: "خطّط لرحلتك عبر عوالم الكوزمير.",
+    explore_my_journey_summary: "تابع تقدمك وأدر مجموعتك القرائية."
+});

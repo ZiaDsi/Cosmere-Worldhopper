@@ -98,38 +98,74 @@
                     </a>
                 </div>
 
-                <h1 data-i18n="static.the_cosmere">
-                    The Cosmere
-                </h1>
+                <div class="exploreOverview">
+                    <section aria-labelledby="exploreBooksHeading">
+                        <h1 id="exploreBooksHeading" data-i18n="static.explore_cosmere_heading">Explore the Cosmere</h1>
+                        <p class="exploreSubtitle" data-i18n="static.explore_cosmere_subtitle">Discover the worlds and begin your journey.</p>
 
-                <p data-i18n="static.explore_brandon_sanderson_s_interconnected_fantasy_universe_feat">
-                    Explore Brandon Sanderson's interconnected fantasy universe,
-                    featuring extraordinary worlds, unique magic systems,
-                    and unforgettable stories.
-                </p>
+                        <div class="exploreCardGrid">
+                        <a class="siteLink exploreCard" href="mistborn/">
+                            <svg class="exploreCardIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <circle cx="9" cy="9" r="6"/><path d="M8 7h1v4m-1 0h2M16.5 9.5a6 6 0 1 1-7 7M16 13v4m-1 0h2"/>
+                            </svg>
+                            <span class="exploreCardTitle" data-i18n="static.mistborn">Mistborn</span>
+                        </a>
 
-                <div class="cosmereButtons">
+                        <a class="siteLink exploreCard" href="stormlight-archive/">
+                            <svg class="exploreCardIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m14.5 17.5 3 3 3-3M13 19l6-6M3 3l4 .8L19 16l-3 3L3.8 7 3 3ZM14 10l6.2-6.2L21 3l-.8 4L14 13M10 14l-5 5m-2-2 4 4M3 21l2-2"/>
+                            </svg>
+                            <span class="exploreCardTitle" data-i18n="static.the_stormlight_archive">The Stormlight Archive</span>
+                        </a>
 
-                    <a class="siteLink" href="mistborn/" data-i18n="static.mistborn">
-                        Mistborn
-                    </a>
+                        <a class="siteLink exploreCard" href="standalones/">
+                            <svg class="exploreCardIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="M4 4h3v16H4zM10 4h3v16h-3zM16 4l3-.6 3 15.8-3 .6z"/>
+                            </svg>
+                            <span class="exploreCardTitle" data-i18n="static.explore_standalone_short">Standalone Works</span>
+                        </a>
 
-                    <a class="siteLink" href="stormlight-archive/" data-i18n="static.the_stormlight_archive">
-                        The Stormlight Archive
-                    </a>
+                        <a class="siteLink exploreCard" href="secret-projects/">
+                            <svg class="exploreCardIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="M11 3c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8ZM20 2v4m-2-2h4M4 18v4m-2-2h4"/>
+                            </svg>
+                            <span class="exploreCardTitle" data-i18n="static.explore_secret_projects_short">Secret Projects</span>
+                        </a>
+                        </div>
+                    </section>
 
-                    <a class="siteLink" href="standalones/" data-i18n="static.standalone_works_and_other_worlds">
-                        Standalone Works &amp; Other Worlds
-                    </a>
+                    <section class="exploreJourneySection" aria-labelledby="exploreJourneyHeading">
+                        <h2 id="exploreJourneyHeading" data-i18n="static.explore_reading_journey">Your Reading Journey</h2>
+                        <div class="exploreCardGrid">
+                        <a class="siteLink exploreCard" href="../reading-order/">
+                            <svg class="exploreCardIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="M9 5h12M9 12h12M9 19h12M3 3l1-1v5M2 7h4M2 11c0-2 4-2 4 0 0 1-4 3-4 4h4M2 18h2a1.5 1.5 0 0 1 0 3H2m2-3a1.5 1.5 0 0 0 0-3H2"/>
+                            </svg>
+                            <span class="exploreCardTitle" data-i18n="nav.readingOrder">Reading Order</span>
+                            <span class="exploreCardDescription" data-i18n="static.explore_reading_order_summary">Plan your journey through the Cosmere.</span>
+                        </a>
 
-                    <a class="siteLink" href="secret-projects/" data-i18n="static.cosmere_secret_projects">
-                        Cosmere Secret Projects
-                    </a>
-
-                    <a class="siteLink" href="../reading-order/" data-i18n="static.complete_reading_order">
-                        Complete Reading Order
-                    </a>
-
+                        <a class="siteLink exploreCard" href="../my-journey/">
+                            <svg class="exploreCardIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="M12 6c-2.5-2-6-2.7-10-2v15c4-.7 7.5 0 10 2 2.5-2 6-2.7 10-2V4c-4-.7-7.5 0-10 2Zm0 0v15"/>
+                            </svg>
+                            <span class="exploreCardTitle" data-i18n="nav.myJourney">My Journey</span>
+                            <span class="exploreCardDescription" data-i18n="static.explore_my_journey_summary">Track your progress and manage your collection.</span>
+                        </a>
+                        </div>
+                    </section>
                 </div>
 
             </div>

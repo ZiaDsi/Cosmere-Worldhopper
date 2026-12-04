@@ -1227,8 +1227,8 @@ backToTopButton.hidden = true;
 document.body.appendChild(backToTopButton);
 
 function updateBackToTopVisibility() {
-    const explorer = document.getElementById("cosmereExplorer");
-    backToTopButton.hidden = window.scrollY < 450 || !explorer || explorer.hidden;
+    const page = document.querySelector("#cosmereExplorer, #myJourneyPage");
+    backToTopButton.hidden = window.scrollY < 450 || !page || page.hidden;
 }
 
 backToTopButton.addEventListener("click", () => {
